@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqua Guard — Smart Borewell Water Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </span>
+        <span>Aqua Guard</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#problem-solution">Problem &amp; Solution</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Sign In</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Live Dashboard</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">IoT Borewell Conservation System</span>
+        <h1>Smart Borewell Water Management for Sustainable Households</h1>
+        <p>
+          Aqua Guard monitors real-time household water consumption, checks water quality (TDS),
+          enforces configurable daily limits, and automatically controls the borewell pump—even
+          if the internet connection drops.
+        </p>
+        <div class="hero-cta">
+          <a href="dashboard.html" class="btn btn-primary">Open Live Dashboard</a>
+          <a href="#how-it-works" class="btn btn-outline-light">Explore Architecture</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="hero-card-title">System Architecture</span>
+          <span style="font-size: 0.78rem; color: var(--slate-400);">ESP32 + Firebase RTDB</span>
+        </div>
+        <div class="arch-list">
+          <div class="arch-item">
+            <span class="arch-step">1</span>
+            <div>
+              <h4>Real-Time Flow &amp; TDS Sensing</h4>
+              <p>Hall-effect flow sensor measures litres consumed; TDS probe monitors water quality.</p>
+            </div>
+          </div>
+          <div class="arch-item">
+            <span class="arch-step">2</span>
+            <div>
+              <h4>Local ESP32 Safety Enforcement</h4>
+              <p>ESP32 tracks the configured limit locally and cuts off the relay pump if offline.</p>
+            </div>
+          </div>
+          <div class="arch-item">
+            <span class="arch-step">3</span>
+            <div>
+              <h4>Cloud Sync &amp; Role-Based Control</h4>
+              <p>Firebase Realtime Database syncs telemetry, limits, and 2/month increase requests.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem & Solution -->
+  <section class="section" id="problem-solution">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Aqua Guard</span>
+        <h2>Addressing Borewell Over-Extraction</h2>
+        <p>Unmonitored borewell pumping depletes groundwater tables and wastes electricity.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="info-panel problem">
+          <h3>The Problem</h3>
+          <p>
+            In many residential areas, borewell water is pumped without any metering or daily
+            quota, leading to rapid groundwater depletion and tank overflows.
+          </p>
+          <ul>
+            <li>&#10005; No visibility into daily household water consumption.</li>
+            <li>&#10005; Uncontrolled pumping causes groundwater stress.</li>
+            <li>&#10005; No early warning for high Total Dissolved Solids (TDS).</li>
+            <li>&#10005; Cloud-only systems fail to stop pumps when Wi-Fi disconnects.</li>
+          </ul>
+        </div>
+
+        <div class="info-panel solution">
+          <h3>Our Solution</h3>
+          <p>
+            Aqua Guard combines an ESP32 hardware controller with a live web dashboard to
+            automate conservation while keeping families in control.
+          </p>
+          <ul>
+            <li>&#10003; Live litre-by-litre consumption tracking and progress bar.</li>
+            <li>&#10003; Owner-configured household water limits with auto pump cutoff.</li>
+            <li>&#10003; Structured water increase requests (max 2 per month).</li>
+            <li>&#10003; Offline-first ESP32 safety mechanism independent of the website.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section section-alt" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Workflow</span>
+        <h2>How Aqua Guard Works</h2>
+        <p>End-to-end closed-loop monitoring from the borewell pipe to your browser.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">Step 01</span>
+          <h3>Measure Flow &amp; TDS</h3>
+          <p>The water flow sensor counts pulses to compute litres used, while the TDS sensor samples water purity.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 02</span>
+          <h3>Enforce Local Limit</h3>
+          <p>The ESP32 compares total litres against the stored household limit and turns off the relay if reached.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 03</span>
+          <h3>Sync to Firebase</h3>
+          <p>Telemetry, pump state, and daily totals are pushed to Firebase Realtime Database in real time.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 04</span>
+          <h3>Manage &amp; Analyze</h3>
+          <p>Owners adjust limits or approve up to 2 monthly increase requests; users view live charts and reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Capabilities</span>
+        <h2>Key System Features</h2>
+        <p>Designed for reliability, role-based security, and clear conservation insights.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">&#128167;</div>
+          <h3>Live Telemetry Dashboard</h3>
+          <p>View current consumption, remaining water, flow rate (L/min), TDS (ppm), pump status, and Firebase connection state.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128274;</div>
+          <h3>Role-Based Access Control</h3>
+          <p>Separate Owner and Household User roles powered by Firebase Authentication. Only owners can change water limits.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128203;</div>
+          <h3>2/Month Increase Requests</h3>
+          <p>Household users can submit up to two extra-water requests per month; owners can approve or reject with full history.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128202;</div>
+          <h3>Historical Usage Charts</h3>
+          <p>Inspect daily and monthly consumption trends with interactive charts and exportable CSV water usage reports.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#9889;</div>
+          <h3>Offline Hardware Safety</h3>
+          <p>Even if internet or Firebase goes down, the ESP32 enforces the configured water limit locally via its relay.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128241;</div>
+          <h3>Responsive Design</h3>
+          <p>Clean navy and aquatic-blue interface built to work seamlessly across desktop, tablet, and mobile screens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware Overview -->
+  <section class="section section-alt" id="hardware">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Physical System</span>
+        <h2>Hardware Components</h2>
+        <p>Built with accessible, reliable IoT components for district-level science fair demonstration.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>ESP32 Microcontroller</h3>
+          <p>Dual-core Wi-Fi microcontroller that reads sensors, enforces local water limits, and syncs with Firebase.</p>
+        </div>
+        <div class="card">
+          <h3>Water Flow Sensor (YF-S201)</h3>
+          <p>Hall-effect turbine sensor outputting pulses proportional to flow rate to calculate exact litres consumed.</p>
+        </div>
+        <div class="card">
+          <h3>TDS Sensor Module</h3>
+          <p>Analog Total Dissolved Solids probe measuring water quality in parts per million (ppm).</p>
+        </div>
+        <div class="card">
+          <h3>5V Relay Module</h3>
+          <p>Optocoupler-isolated relay switch that safely turns the DC water pump ON or OFF.</p>
+        </div>
+        <div class="card">
+          <h3>DC Water Pump</h3>
+          <p>Simulates the borewell submersible pump, automatically halted when the household quota is reached.</p>
+        </div>
+        <div class="card">
+          <h3>Battery Power Supply</h3>
+          <p>Dedicated DC battery supply powering the pump and regulated 5V/3.3V rails for uninterrupted operation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Contact -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Science Fair Project</span>
+        <h2>About Aqua Guard</h2>
+        <p>
+          Developed as a Smart Borewell Water Management System to demonstrate how affordable IoT
+          hardware and cloud dashboards can protect groundwater resources.
+        </p>
+      </div>
+      <div style="text-align: center;">
+        <a href="dashboard.html" class="btn btn-primary">Launch Live Dashboard</a>
+        <a href="login.html" class="btn btn-secondary" style="margin-left: 0.5rem;">Sign In / Register</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Aqua Guard</h4>
+          <p>Smart Borewell Water Management System powered by ESP32, Firebase Realtime Database, and modern web technologies.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#problem-solution">Problem &amp; Solution</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Key Features</a></li>
+            <li><a href="#hardware">Hardware</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Application</h4>
+          <ul>
+            <li><a href="dashboard.html">Live Dashboard</a></li>
+            <li><a href="login.html">Sign In / Register</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aqua Guard — Smart Borewell Water Management System</span>
+        <span>Built for District Science Fair</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

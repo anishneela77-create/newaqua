@@ -1,0 +1,89 @@
+{
+  "households": {
+    "AG001": {
+      "address": "House AG001 - Sector 1",
+      "telemetry": {
+        "currentConsumptionLitres": 0,
+        "flowRateLpm": 0,
+        "tdsPpm": 0,
+        "pumpStatus": "OFF",
+        "trafficSignal": "GREEN",
+        "lastUpdated": 0
+      },
+      "settings": {
+        "householdLimitLitres": 500
+      }
+    },
+    "AG002": {
+      "address": "House AG002 - Sector 1",
+      "telemetry": {
+        "currentConsumptionLitres": 0,
+        "flowRateLpm": 0,
+        "tdsPpm": 0,
+        "pumpStatus": "OFF",
+        "trafficSignal": "GREEN",
+        "lastUpdated": 0
+      },
+      "settings": {
+        "householdLimitLitres": 500
+      }
+    }
+  },
+  "device": {
+    "telemetry": {
+      "currentConsumptionLitres": 0,
+      "flowRateLpm": 0,
+      "tdsPpm": 0,
+      "pumpStatus": "OFF",
+      "trafficSignal": "GREEN",
+      "lastUpdated": 0,
+      "localSafetyTripped": false
+    },
+    "control": {
+      "pumpCommand": "AUTO",
+      "resetCycle": false
+    }
+  },
+  "settings": {
+    "householdLimitLitres": 500,
+    "updatedBy": "system",
+    "updatedAt": 0
+  },
+  "requests": {
+    "example_req_id": {
+      "userId": "uid_example",
+      "userName": "Household Member",
+      "userEmail": "member@example.com",
+      "requestedLitres": 50,
+      "reason": "Laundry and cleaning",
+      "monthKey": "2026-12",
+      "status": "pending",
+      "createdAt": 0,
+      "reviewedBy": null,
+      "reviewedAt": null
+    }
+  },
+  "history": {
+    "daily": {
+      "2026-12-01": {
+        "consumptionLitres": 340,
+        "limitLitres": 500,
+        "avgTdsPpm": 185
+      }
+    },
+    "monthly": {
+      "2026-12": {
+        "consumptionLitres": 340,
+        "limitLitres": 15000
+      }
+    }
+  },
+  "users": {
+    "uid_example": {
+      "name": "Home Owner",
+      "email": "owner@example.com",
+      "role": "owner",
+      "createdAt": 0
+    }
+  }
+}

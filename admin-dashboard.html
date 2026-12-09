@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal Office Admin Dashboard — Aqua Guard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <header class="dash-topbar">
+    <div class="dash-topbar-left">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </span>
+        <span>Aqua Guard — Municipal Office</span>
+      </a>
+      <span id="connectionPill" class="status-pill status-disconnected">
+        <span class="status-dot"></span>
+        <span id="connectionText">Checking Firebase...</span>
+      </span>
+    </div>
+
+    <div class="dash-topbar-right">
+      <span id="userNameDisplay" style="font-size: 0.9rem; color: var(--slate-200);">—</span>
+      <span class="role-badge">Admin</span>
+      <a href="index.html" class="btn btn-outline-light btn-sm">Home</a>
+      <button id="signOutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <!-- Municipal Office Controls -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Municipal Office Controls (AG001 Demo &amp; Pump)</h2>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="demoGreenBtn" class="btn btn-secondary btn-sm">Test: 0% (Green)</button>
+          <button type="button" id="demoYellowBtn" class="btn btn-secondary btn-sm">Test: 50% (Yellow)</button>
+          <button type="button" id="demoRedBtn" class="btn btn-secondary btn-sm">Test: 100% (Red)</button>
+          <button type="button" id="pumpAutoBtn" class="btn btn-primary btn-sm">Set Pump AUTO</button>
+          <button type="button" id="pumpOffBtn" class="btn btn-secondary btn-sm">Force Pump OFF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Households Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">All Households — Live Telemetry</h2>
+        <span style="font-size: 0.85rem; color: var(--slate-400);">Real-time readings from household ESP32 nodes</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Household ID</th>
+              <th>Address</th>
+              <th>Consumption</th>
+              <th>Limit</th>
+              <th>TDS (ppm)</th>
+              <th>Traffic Signal</th>
+              <th>Pump</th>
+            </tr>
+          </thead>
+          <tbody id="municipalTableBody">
+            <tr><td colspan="7" style="text-align:center;color:var(--slate-500);">Loading households...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Water Increase Requests (Approve / Reject) -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Household Water Increase Requests</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Household / User</th>
+              <th>Amount</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Action / Reviewer</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTableBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--slate-500);">Loading requests...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { observeAuthState, signOutUser } from "./js/auth.js";
+    import {
+      listenConnectionStatus,
+      listenHouseholds,
+      listenRequests,
+      setDemoConsumption,
+      setPumpCommand,
+      reviewWaterRequest
+    } from "./js/database.js";
+
+    const connectionPill = document.getElementById("connectionPill");
+    const connectionText = document.getElementById("connectionText");
+    const userNameDisplay = document.getElementById("userNameDisplay");
+    const signOutBtn = document.getElementById("signOutBtn");
+    const municipalTableBody = document.getElementById("municipalTableBody");
+    const requestsTableBody = document.getElementById("requestsTableBody");
+
+    let currentLimit = 135;
+    let adminName = "Admin";
+    let adminEmail = "Admin";
+
+    signOutBtn.addEventListener("click", async () => {
+      await signOutUser();
+      window.location.href = "login.html";
+    });
+
+    document.getElementById("demoGreenBtn").addEventListener("click", () => setDemoConsumption("AG001", 0, currentLimit));
+    document.getElementById("demoYellowBtn").addEventListener("click", () => setDemoConsumption("AG001", (currentLimit * 0.55).toFixed(1), currentLimit));
+    document.getElementById("demoRedBtn").addEventListener("click", () => setDemoConsumption("AG001", currentLimit, currentLimit));
+    document.getElementById("pumpAutoBtn").addEventListener("click", () => setPumpCommand("AUTO"));
+    document.getElementById("pumpOffBtn").addEventListener("click", () => setPumpCommand("OFF"));
+
+    requestsTableBody.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const decision = btn.dataset.action === "approve" ? "approved" : "rejected";
+      await reviewWaterRequest(
+        btn.dataset.id,
+        decision,
+        adminEmail,
+        currentLimit,
+        Number(btn.dataset.litres || 0),
+        btn.dataset.household || "AG001"
+      );
+    });
+
+    observeAuthState(({ configured, user, profile }) => {
+      if (configured && (!user || (profile?.role !== "admin" && profile?.role !== "owner"))) {
+        window.location.href = "login.html";
+        return;
+      }
+      adminEmail = user?.email || profile?.email || "Admin";
+      adminName = profile?.name || adminEmail;
+      userNameDisplay.textContent = adminEmail;
+
+      listenConnectionStatus((isConnected) => {
+        connectionPill.className = `status-pill ${isConnected ? "status-connected" : "status-disconnected"}`;
+        connectionText.textContent = isConnected ? "Firebase Connected" : "Firebase Disconnected";
+      });
+
+      listenHouseholds((households) => {
+        const entries = Object.entries(households || {});
+        if (households?.AG001?.daily_limit_litres) {
+          currentLimit = Number(households.AG001.daily_limit_litres);
+        }
+        if (!entries.length) {
+          municipalTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--slate-500);">No households found.</td></tr>`;
+          return;
+        }
+        municipalTableBody.innerHTML = entries
+          .map(([id, h]) => {
+            const consVal = Number(h.daily_used_litres ?? 0);
+            const limVal = Number(h.daily_limit_litres ?? 0);
+            const tds = Number(h.current_tds ?? 0).toFixed(0);
+            const pct = limVal > 0 ? (consVal / limVal) * 100 : 0;
+            const sig = pct >= 100 ? "RED" : pct >= 50 ? "YELLOW" : "GREEN";
+            const pumpOn = h.pump_status === true && consVal < limVal;
+            return `
+              <tr>
+                <td><strong>${id}</strong></td>
+                <td>${h.house_number ? `House ${h.house_number} (${h.house_size || ""})` : h.address || "—"}</td>
+                <td>${consVal.toFixed(1)} L</td>
+                <td>${limVal.toFixed(1)} L</td>
+                <td>${tds} ppm</td>
+                <td>
+                  <div class="signal-hologram" title="${sig}">
+                    <span class="signal-bulb red ${sig === "RED" ? "active" : ""}"></span>
+                    <span class="signal-bulb yellow ${sig === "YELLOW" ? "active" : ""}"></span>
+                    <span class="signal-bulb green ${sig === "GREEN" ? "active" : ""}"></span>
+                  </div>
+                </td>
+                <td><span class="badge ${pumpOn ? "badge-on" : "badge-off"}">${pumpOn ? "ON" : "OFF"}</span></td>
+              </tr>
+            `;
+          })
+          .join("");
+      });
+
+      listenRequests((requests) => {
+        if (!requests.length) {
+          requestsTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);">No requests yet.</td></tr>`;
+          return;
+        }
+        requestsTableBody.innerHTML = requests
+          .map((req) => {
+            const badgeClass = req.status === "approved" ? "badge-approved" : req.status === "rejected" ? "badge-rejected" : "badge-pending";
+            const actionCell =
+              req.status === "pending"
+                ? `<button class="btn btn-primary btn-sm" data-action="approve" data-id="${req.id}" data-litres="${req.requestedLitres}" data-household="${req.householdId || "AG001"}">Approve</button>
+                   <button class="btn btn-secondary btn-sm" data-action="reject" data-id="${req.id}" data-household="${req.householdId || "AG001"}">Reject</button>`
+                : `<span style="color:var(--slate-300);font-size:0.82rem;">${req.status === "approved" ? "Approved" : "Rejected"} by <strong>${req.reviewedBy || "Admin"}</strong></span>`;
+            return `
+              <tr>
+                <td>${req.userName}</td>
+                <td>+${Number(req.requestedLitres || 0)} L</td>
+                <td>${req.reason}</td>
+                <td><span class="badge ${badgeClass}">${req.status}</span></td>
+                <td>${actionCell}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      });
+    });
+  </script>
+</body>
+</html>

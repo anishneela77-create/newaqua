@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Aqua Guard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    body {
+      background-color: var(--navy-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-wrapper {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background-color: var(--slate-100);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 0.55rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background-color: var(--white);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 0.35rem;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--aqua-500);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+    .alert-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+    .alert-warning {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+    }
+    .auth-footer-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+    .auth-footer-link button {
+      background: none;
+      border: none;
+      color: var(--aqua-600);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .otp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 16, 29, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+    .otp-modal-backdrop.open {
+      display: grid;
+    }
+    .otp-modal {
+      width: 100%;
+      max-width: 420px;
+      background: #081a2d;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .otp-modal h3 {
+      margin-bottom: 0.35rem;
+      font-size: 1.2rem;
+    }
+    .otp-modal p {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 1.15rem;
+    }
+    .otp-modal label {
+      color: #cbd5e1 !important;
+    }
+    .otp-modal input {
+      background: #04101d;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    }
+    .otp-code-input {
+      text-align: center;
+      letter-spacing: 0.45em;
+      font-size: 1.35rem !important;
+      font-weight: 700;
+    }
+    .otp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      margin: 0.6rem 0 1rem;
+    }
+    .otp-meta button {
+      background: none;
+      border: none;
+      color: #38bdf8;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .otp-meta button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </span>
+        <span>Aqua Guard</span>
+      </a>
+      <div class="nav-actions" style="display: flex;">
+        <a href="index.html" class="btn btn-outline-light btn-sm">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <h2 style="color: var(--navy-900); margin-bottom: 0.25rem;">Aqua Guard Account</h2>
+      <p style="color: var(--slate-500); font-size: 0.9rem; margin-bottom: 1.25rem;">
+        Sign in to access the live borewell dashboard.
+      </p>
+
+      <div id="configWarning" class="alert alert-warning">
+        Firebase credentials are not configured yet. Update <code>js/firebase-config.js</code> with your project keys.
+      </div>
+      <div id="authAlert" class="alert"></div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabSignIn">Sign In</button>
+        <button type="button" class="auth-tab" id="tabRegister">Register</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signInForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="loginPassword" required placeholder="••••••••" style="padding-right: 4.2rem;" />
+            <button type="button" class="toggle-pw" data-target="loginPassword" style="position: absolute; right: 0.65rem; background: none; border: none; color: var(--aqua-600); font-size: 0.8rem; font-weight: 600; cursor: pointer;">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+        <div class="auth-footer-link">
+          <button type="button" id="forgotPasswordBtn">Forgot password?</button>
+        </div>
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--slate-200);">
+          <button type="button" id="adminPortalBtn" class="btn btn-secondary" style="width: 100%;">Admin Portal &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display: none;">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required placeholder="e.g. Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password (min 6 characters)</label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input type="password" id="regPassword" minlength="6" required placeholder="••••••••" style="padding-right: 4.2rem;" />
+            <button type="button" class="toggle-pw" data-target="regPassword" style="position: absolute; right: 0.65rem; background: none; border: none; color: var(--aqua-600); font-size: 0.8rem; font-weight: 600; cursor: pointer;">Show</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regResidents">Number of Residents (135 L/person/day per BIS)</label>
+          <input type="number" id="regResidents" min="1" max="20" value="1" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Forgot Password OTP Modal -->
+  <div class="otp-modal-backdrop" id="otpModalBackdrop">
+    <div class="otp-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+        <h3>Reset Password via Email OTP</h3>
+        <button type="button" id="closeOtpModal" style="background:none;border:none;color:#94a3b8;font-size:1.35rem;cursor:pointer;">&times;</button>
+      </div>
+      <p id="otpSubtitle">Enter your registered email to receive a 6-digit verification code.</p>
+
+      <div id="otpAlert" class="alert"></div>
+
+      <!-- Step 1: Request OTP -->
+      <form id="otpStep1Form">
+        <div class="form-group">
+          <label for="otpEmailInput">Email Address</label>
+          <input type="email" id="otpEmailInput" required placeholder="you@example.com" />
+        </div>
+        <button type="submit" id="sendOtpBtn" class="btn btn-primary" style="width:100%;">Send 6-Digit OTP</button>
+        <button type="button" id="fallbackResetBtn" class="btn btn-outline-light" style="width:100%;margin-top:0.6rem;">Send Firebase Reset Link Directly</button>
+      </form>
+
+      <!-- Step 2: Verify OTP -->
+      <form id="otpStep2Form" style="display:none;">
+        <div class="form-group">
+          <label for="otpCodeInput">Enter 6-Digit OTP</label>
+          <input type="text" id="otpCodeInput" class="otp-code-input" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="••••••" />
+        </div>
+        <div class="otp-meta">
+          <span id="otpTimerText">Expires in 05:00</span>
+          <button type="button" id="resendOtpBtn">Resend OTP</button>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Verify OTP &amp; Send Reset Link</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { isFirebaseConfigured } from "./js/firebase-config.js";
+    import { emailJsConfig, isEmailJsConfigured } from "./js/otp-config.js";
+    import { signIn, registerUser, resetPassword, observeAuthState } from "./js/auth.js";
+
+    const configWarning = document.getElementById("configWarning");
+    const authAlert = document.getElementById("authAlert");
+    const tabSignIn = document.getElementById("tabSignIn");
+    const tabRegister = document.getElementById("tabRegister");
+    const signInForm = document.getElementById("signInForm");
+    const registerForm = document.getElementById("registerForm");
+    const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
+    const adminPortalBtn = document.getElementById("adminPortalBtn");
+
+    document.querySelectorAll(".toggle-pw").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.textContent = isHidden ? "Hide" : "Show";
+      });
+    });
+
+    adminPortalBtn?.addEventListener("click", () => {
+      tabSignIn.click();
+      document.getElementById("loginEmail").value = "";
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("loginEmail").focus();
+      authAlert.classList.remove("show");
+    });
+
+    if (!isFirebaseConfigured()) {
+      configWarning.classList.add("show");
+    }
+
+    function showAlert(message, type = "error") {
+      authAlert.textContent = message;
+      authAlert.className = `alert show alert-${type}`;
+    }
+
+    tabSignIn.addEventListener("click", () => {
+      tabSignIn.classList.add("active");
+      tabRegister.classList.remove("active");
+      signInForm.style.display = "block";
+      registerForm.style.display = "none";
+      authAlert.classList.remove("show");
+    });
+
+    tabRegister.addEventListener("click", () => {
+      tabRegister.classList.add("active");
+      tabSignIn.classList.remove("active");
+      registerForm.style.display = "block";
+      signInForm.style.display = "none";
+      authAlert.classList.remove("show");
+    });
+
+    signInForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+        await signIn(email, password);
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        showAlert(err.message, "error");
+      }
+    });
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const name = document.getElementById("regName").value;
+        const email = document.getElementById("regEmail").value;
+        const password = document.getElementById("regPassword").value;
+        const residents = Number(document.getElementById("regResidents").value || 1);
+        await registerUser(name, email, password, residents);
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        showAlert(err.message, "error");
+      }
+    });
+
+    const otpModalBackdrop = document.getElementById("otpModalBackdrop");
+    const closeOtpModal = document.getElementById("closeOtpModal");
+    const otpAlert = document.getElementById("otpAlert");
+    const otpSubtitle = document.getElementById("otpSubtitle");
+    const otpStep1Form = document.getElementById("otpStep1Form");
+    const otpStep2Form = document.getElementById("otpStep2Form");
+    const otpEmailInput = document.getElementById("otpEmailInput");
+    const otpCodeInput = document.getElementById("otpCodeInput");
+    const otpTimerText = document.getElementById("otpTimerText");
+    const resendOtpBtn = document.getElementById("resendOtpBtn");
+    const fallbackResetBtn = document.getElementById("fallbackResetBtn");
+
+    let activeOtp = null;
+    let activeOtpEmail = "";
+    let activeOtpExpiry = 0;
+    let otpTimerInterval = null;
+
+    function showOtpAlert(message, type = "error") {
+      otpAlert.textContent = message;
+      otpAlert.className = `alert show alert-${type}`;
+    }
+
+    function generateSixDigitOtp() {
+      const array = new Uint32Array(1);
+      crypto.getRandomValues(array);
+      return String(100000 + (array[0] % 900000));
+    }
+
+    function startOtpTimer() {
+      clearInterval(otpTimerInterval);
+      otpTimerInterval = setInterval(() => {
+        const remainingMs = activeOtpExpiry - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(otpTimerInterval);
+          activeOtp = null;
+          otpTimerText.textContent = "OTP expired";
+          return;
+        }
+        const totalSec = Math.ceil(remainingMs / 1000);
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const secs = String(totalSec % 60).padStart(2, "0");
+        otpTimerText.textContent = `Expires in ${mins}:${secs}`;
+      }, 1000);
+    }
+
+    async function sendOtpEmail(email) {
+      if (!isEmailJsConfigured()) {
+        throw new Error("EmailJS is not configured yet. Add your EmailJS keys in js/otp-config.js, or use 'Send Firebase Reset Link Directly'.");
+      }
+      if (typeof emailjs === "undefined") {
+        throw new Error("EmailJS library failed to load.");
+      }
+      const otp = generateSixDigitOtp();
+      emailjs.init({ publicKey: emailJsConfig.publicKey });
+      await emailjs.send(emailJsConfig.serviceId, emailJsConfig.templateId, {
+        to_email: email,
+        otp_code: otp,
+        app_name: "Aqua Guard"
+      });
+      activeOtp = otp;
+      activeOtpEmail = email;
+      activeOtpExpiry = Date.now() + 5 * 60 * 1000;
+      startOtpTimer();
+    }
+
+    forgotPasswordBtn.addEventListener("click", () => {
+      otpEmailInput.value = document.getElementById("loginEmail").value.trim();
+      otpStep1Form.style.display = "block";
+      otpStep2Form.style.display = "none";
+      otpAlert.classList.remove("show");
+      otpSubtitle.textContent = "Enter your registered email to receive a 6-digit verification code.";
+      otpModalBackdrop.classList.add("open");
+    });
+
+    closeOtpModal.addEventListener("click", () => {
+      otpModalBackdrop.classList.remove("open");
+      clearInterval(otpTimerInterval);
+    });
+
+    otpStep1Form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = otpEmailInput.value.trim();
+      try {
+        await sendOtpEmail(email);
+        otpStep1Form.style.display = "none";
+        otpStep2Form.style.display = "block";
+        otpCodeInput.value = "";
+        otpSubtitle.textContent = `We sent a 6-digit OTP to ${email}.`;
+        showOtpAlert("OTP sent! Check your email inbox.", "success");
+      } catch (err) {
+        showOtpAlert(err.message, "error");
+      }
+    });
+
+    resendOtpBtn.addEventListener("click", async () => {
+      if (!activeOtpEmail) return;
+      try {
+        await sendOtpEmail(activeOtpEmail);
+        showOtpAlert("A new 6-digit OTP has been sent.", "success");
+      } catch (err) {
+        showOtpAlert(err.message, "error");
+      }
+    });
+
+    otpStep2Form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const entered = otpCodeInput.value.trim();
+      if (!activeOtp || Date.now() > activeOtpExpiry) {
+        showOtpAlert("OTP expired. Click Resend OTP to get a new code.", "error");
+        return;
+      }
+      if (entered !== activeOtp) {
+        showOtpAlert("Incorrect 6-digit OTP. Please try again.", "error");
+        return;
+      }
+      try {
+        await resetPassword(activeOtpEmail);
+        clearInterval(otpTimerInterval);
+        activeOtp = null;
+        otpModalBackdrop.classList.remove("open");
+        showAlert(`OTP verified! Password reset link sent to ${activeOtpEmail}.`, "success");
+      } catch (err) {
+        showOtpAlert(err.message, "error");
+      }
+    });
+
+    fallbackResetBtn.addEventListener("click", async () => {
+      const email = otpEmailInput.value.trim();
+      if (!email) {
+        showOtpAlert("Enter your email address above first.", "error");
+        return;
+      }
+      try {
+        await resetPassword(email);
+        otpModalBackdrop.classList.remove("open");
+        showAlert(`Password reset email sent to ${email}. Check your inbox.`, "success");
+      } catch (err) {
+        showOtpAlert(err.message, "error");
+      }
+    });
+
+    observeAuthState(({ configured, user, profile }) => {
+      if (configured && user) {
+        if (profile?.role === "admin" || profile?.role === "owner") {
+          window.location.href = "admin-dashboard.html";
+        } else {
+          window.location.href = "dashboard.html";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
