@@ -7,8 +7,8 @@
  */
 
 export const greenApiConfig = {
-  idInstance: "YOUR_ID_INSTANCE",
-  apiTokenInstance: "YOUR_API_TOKEN_INSTANCE",
+  idInstance: "710722834692",
+  apiTokenInstance: "fe346eecec624b96a3589127925545670a999bd624894504b0",
   targetPhone: "91XXXXXXXXXX" // e.g. 919876543210
 };
 
