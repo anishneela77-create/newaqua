@@ -211,22 +211,33 @@ function renderHistoryTable(dailyData = {}) {
     .join("");
 }
 
-document.getElementById("updateDetailsBtn")?.addEventListener("click", async () => {
+const updateDetailsModal = document.getElementById("updateDetailsModal");
+const updateDetailsForm = document.getElementById("updateDetailsForm");
+
+document.getElementById("updateDetailsBtn")?.addEventListener("click", () => {
   if (!currentUser) return;
-  const newName = prompt("Full Name:", currentProfile?.name || "");
-  if (newName === null) return;
-  const newPhone = prompt("WhatsApp / Phone Number (with country code, e.g. 917386538415):", currentProfile?.phone || "");
-  if (newPhone === null) return;
-  const newResidents = prompt("Number of Residents:", currentProfile?.residents_count || 1);
-  if (newResidents === null) return;
+  document.getElementById("updPhone").value = currentProfile?.phone || "";
+  document.getElementById("updResidents").value = currentProfile?.residents_count || 1;
+  updateDetailsModal.style.display = "grid";
+});
+
+document.getElementById("closeDetailsModal")?.addEventListener("click", () => {
+  updateDetailsModal.style.display = "none";
+});
+
+updateDetailsForm?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!currentUser) return;
+  const newPhone = document.getElementById("updPhone").value.trim();
+  const newResidents = Number(document.getElementById("updResidents").value || 1);
   try {
     await updateUserProfile(currentUser.uid, {
-      name: newName,
+      name: currentProfile?.name || currentUser.email,
       phone: newPhone,
       residents_count: newResidents
     });
-    currentProfile = { ...currentProfile, name: newName, phone: newPhone, residents_count: Number(newResidents) };
-    userNameDisplay.textContent = newName || currentUser.email;
+    currentProfile = { ...currentProfile, phone: newPhone, residents_count: newResidents };
+    updateDetailsModal.style.display = "none";
     alert("Details updated!");
   } catch (err) {
     alert(err.message);

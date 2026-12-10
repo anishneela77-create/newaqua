@@ -182,6 +182,27 @@
     </section>
   </main>
 
+  <!-- Update Details Modal -->
+  <div id="updateDetailsModal" style="display:none;position:fixed;inset:0;background:rgba(2,8,18,0.75);backdrop-filter:blur(4px);place-items:center;z-index:200;padding:1rem;">
+    <div class="panel" style="width:100%;max-width:420px;margin:0;">
+      <div class="panel-header">
+        <h2 class="panel-title">Update Household Details</h2>
+        <button type="button" id="closeDetailsModal" class="btn btn-secondary btn-sm">&times;</button>
+      </div>
+      <form id="updateDetailsForm">
+        <div class="field" style="margin-bottom:1rem;">
+          <label for="updPhone">WhatsApp / Phone Number (with country code)</label>
+          <input type="tel" id="updPhone" required placeholder="e.g. 917386538415" />
+        </div>
+        <div class="field" style="margin-bottom:1.25rem;">
+          <label for="updResidents">Number of Residents (135 L/person/day)</label>
+          <input type="number" id="updResidents" min="1" max="20" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Details</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     (function () {
       const btn = document.getElementById("themeToggleBtn");
