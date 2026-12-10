@@ -18,8 +18,8 @@
 #include <HTTPClient.h>
 
 // ---------------- Wi-Fi & Firebase Placeholders ----------------
-const char* WIFI_SSID = "dattu laptop";
-const char* WIFI_PASSWORD = "13241324";
+const char* WIFI_SSID = "DESKTOP-9CFSVRE 4739";
+const char* WIFI_PASSWORD = "Lv741&84";
 const char* FIREBASE_DB_URL = "https://newaqua-e1498-default-rtdb.asia-southeast1.firebasedatabase.app";
 const char* FIREBASE_AUTH_SECRET = ""; // Optional: Database secret or ID token
 
@@ -38,7 +38,7 @@ const char* FIREBASE_AUTH_SECRET = ""; // Optional: Database secret or ID token
 // ---------------- State Variables ----------------
 volatile unsigned long flowPulseCount = 0;
 float currentConsumptionLitres = 0.0;
-float localLimitLitres = 135.0; // Default BIS benchmark (135 L/person/day)
+float localLimitLitres = 2.0; // 2L demo tank limit
 float flowRateLpm = 0.0;
 float tdsPpm = 0.0;
 bool pumpIsOn = false;
@@ -46,6 +46,8 @@ String pumpCommand = "AUTO"; // "AUTO" or "OFF"
 
 unsigned long lastMeasureMs = 0;
 unsigned long lastSyncMs = 0;
+unsigned long lastDailyResetMs = 0;
+const unsigned long TWENTY_FOUR_HOURS_MS = 86400000UL;
 
 void IRAM_ATTR flowPulseISR() {
   flowPulseCount++;
@@ -203,5 +205,12 @@ void loop() {
   if (now - lastSyncMs >= 3000) {
     syncWithFirebase();
     lastSyncMs = now;
+  }
+
+  // Reset daily consumption every 24 hours (not on upload/reboot)
+  if (now - lastDailyResetMs >= TWENTY_FOUR_HOURS_MS) {
+    currentConsumptionLitres = 0.0;
+    lastDailyResetMs = now;
+    syncWithFirebase();
   }
 }

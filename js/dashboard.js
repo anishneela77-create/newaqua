@@ -20,6 +20,7 @@ import {
   getCurrentMonthKey
 } from "./database.js";
 import { renderDailyChart, renderMonthlyChart } from "./charts.js";
+import { sendWhatsAppAlert } from "./whatsapp-config.js";
 
 const ADMIN_EMAILS = [
   "anish@aquaguard.com",
@@ -37,6 +38,7 @@ let currentProfile = null;
 let currentLimit = 0;
 let currentConsumption = 0;
 let latestHistory = { daily: {}, monthly: {} };
+let lastAlertState = "GREEN";
 
 // DOM Elements
 const connectionPill = document.getElementById("connectionPill");
@@ -127,6 +129,14 @@ function updateUsageCalculations() {
 
   // Keep Traffic Signal Hologram synced with consumption vs limit
   const signal = pct >= 100 ? "RED" : pct >= 50 ? "YELLOW" : "GREEN";
+  if (signal !== lastAlertState) {
+    if (signal === "YELLOW") {
+      sendWhatsAppAlert(`⚠️ Aqua Guard Alert (AG001): 50% of your ${currentLimit.toFixed(1)} L water limit has been used (${currentConsumption.toFixed(1)} L).`);
+    } else if (signal === "RED") {
+      sendWhatsAppAlert(`🚨 Aqua Guard Alert (AG001): 100% water limit reached (${currentLimit.toFixed(1)} L). Pump has been stopped.`);
+    }
+    lastAlertState = signal;
+  }
   const hologram = kpiPumpStatus.querySelector(".signal-hologram");
   if (hologram) {
     hologram.title = `Traffic Signal: ${signal}`;
@@ -200,6 +210,16 @@ function renderHistoryTable(dailyData = {}) {
     })
     .join("");
 }
+
+document.getElementById("resetUsageBtn")?.addEventListener("click", async () => {
+  try {
+    await setDemoConsumption("AG001", 0, currentLimit || 2);
+    lastAlertState = "GREEN";
+    await sendWhatsAppAlert(`🔄 Aqua Guard (AG001): Water usage has been reset to 0 L. Pump is ready.`);
+  } catch (err) {
+    alert(err.message);
+  }
+});
 
 // Event Listeners
 signOutBtn.addEventListener("click", async () => {

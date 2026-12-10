@@ -85,7 +85,10 @@
     <section class="panel">
       <div class="panel-header">
         <h2 class="panel-title">Water Consumption Progress</h2>
-        <span id="progressPercent" style="font-weight: 700; color: var(--aqua-700);">0%</span>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span id="progressPercent" style="font-weight: 700; color: var(--aqua-700);">0%</span>
+          <button type="button" id="resetUsageBtn" class="btn btn-secondary btn-sm">Reset Usage (0 L)</button>
+        </div>
       </div>
       <div class="progress-track">
         <div id="progressFill" class="progress-fill"></div>
