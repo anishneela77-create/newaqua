@@ -33,6 +33,7 @@
     <div class="dash-topbar-right">
       <span id="userNameDisplay" style="font-size: 0.9rem; color: var(--slate-200);">—</span>
       <span id="userRoleBadge" class="role-badge">user</span>
+      <button id="themeToggleBtn" type="button" class="btn btn-outline-light btn-sm">&#9728; Light</button>
       <a href="index.html" class="btn btn-outline-light btn-sm">Home</a>
       <button id="signOutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
     </div>
@@ -177,6 +178,22 @@
     </section>
   </main>
 
+  <script>
+    (function () {
+      const btn = document.getElementById("themeToggleBtn");
+      const applyTheme = (isDark) => {
+        document.body.classList.toggle("dark-mode", isDark);
+        if (btn) btn.innerHTML = isDark ? "&#9728; Light" : "&#9790; Dark";
+      };
+      let isDark = localStorage.getItem("aqua_theme") !== "light";
+      applyTheme(isDark);
+      btn?.addEventListener("click", () => {
+        isDark = !isDark;
+        localStorage.setItem("aqua_theme", isDark ? "dark" : "light");
+        applyTheme(isDark);
+      });
+    })();
+  </script>
   <script type="module" src="js/dashboard.js"></script>
 </body>
 </html>

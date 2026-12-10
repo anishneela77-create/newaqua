@@ -375,6 +375,59 @@ th {
 .signal-bulb.yellow.active { box-shadow: 0 0 12px #facc15, 0 0 24px rgba(250, 204, 21, 0.6); }
 .signal-bulb.green.active { box-shadow: 0 0 12px #22c55e, 0 0 24px rgba(34, 197, 94, 0.6); }
 
+/* Dark Mode Support */
+body.dashboard-body.dark-mode {
+  background: linear-gradient(180deg, #061322 0%, #030b16 100%);
+  color: #e2e8f0;
+}
+
+body.dashboard-body.dark-mode .kpi-card,
+body.dashboard-body.dark-mode .panel {
+  background: #081a2d;
+  border-color: rgba(56, 189, 248, 0.24);
+  color: #e2e8f0;
+}
+
+body.dashboard-body.dark-mode .kpi-label {
+  color: #7dd3fc;
+}
+
+body.dashboard-body.dark-mode .kpi-value,
+body.dashboard-body.dark-mode .panel-title {
+  color: #f8fafc;
+}
+
+body.dashboard-body.dark-mode .kpi-sub,
+body.dashboard-body.dark-mode .progress-meta {
+  color: #94a3b8;
+}
+
+body.dashboard-body.dark-mode .progress-track {
+  background-color: #04101d;
+}
+
+body.dashboard-body.dark-mode .field label {
+  color: #cbd5e1;
+}
+
+body.dashboard-body.dark-mode .field input,
+body.dashboard-body.dark-mode .field select,
+body.dashboard-body.dark-mode .field textarea {
+  background-color: #04101d;
+  color: #f8fafc;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+body.dashboard-body.dark-mode th,
+body.dashboard-body.dark-mode td {
+  border-bottom-color: rgba(56, 189, 248, 0.14);
+  color: #e2e8f0;
+}
+
+body.dashboard-body.dark-mode th {
+  color: #7dd3fc;
+}
+
 /* Chart Container */
 .chart-box {
   position: relative;
