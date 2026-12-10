@@ -12,14 +12,14 @@ body.dashboard-body {
 
 /* Topbar */
 .dash-topbar {
-  background: linear-gradient(90deg, #0f2942 0%, #1e3a5f 100%);
+  background: #1e3a8a;
   color: var(--white);
   padding: 0.85rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 3px solid #0284c7;
+  border-bottom: 2px solid #2563eb;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -199,30 +199,26 @@ body.dashboard-body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 55%, #22d3ee 100%);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  background: #2563eb;
   border-radius: var(--radius-full);
   transition: width var(--transition-base), background var(--transition-base);
 }
 
 .progress-fill.warn {
-  background: linear-gradient(90deg, #d97706 0%, #facc15 100%);
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
+  background: #d97706;
 }
 
 .progress-fill.danger {
-  background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.55);
+  background: #dc2626;
 }
 
 body.dashboard-body .btn-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #06b6d4 100%);
-  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+  background: #2563eb;
   border: none;
 }
 
 body.dashboard-body .btn-primary:hover {
-  box-shadow: 0 6px 22px rgba(34, 211, 238, 0.5);
+  background: #1d4ed8;
 }
 
 .progress-meta {
@@ -377,19 +373,25 @@ th {
 
 /* Dark Mode Support */
 body.dashboard-body.dark-mode {
-  background: linear-gradient(180deg, #061322 0%, #030b16 100%);
+  background: #0f172a;
   color: #e2e8f0;
+}
+
+body.dashboard-body.dark-mode .dash-topbar {
+  background: #0b1120;
+  border-bottom-color: #1e293b;
 }
 
 body.dashboard-body.dark-mode .kpi-card,
 body.dashboard-body.dark-mode .panel {
-  background: #081a2d;
-  border-color: rgba(56, 189, 248, 0.24);
+  background: #1e293b;
+  border-color: #334155;
+  border-top-color: #3b82f6;
   color: #e2e8f0;
 }
 
 body.dashboard-body.dark-mode .kpi-label {
-  color: #7dd3fc;
+  color: #93c5fd;
 }
 
 body.dashboard-body.dark-mode .kpi-value,
