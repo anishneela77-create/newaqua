@@ -47,7 +47,7 @@ export async function signIn(email, password) {
 /**
  * Register a new user and store their role ('owner' or 'household') in RTDB.
  */
-export async function registerUser(name, email, password, residentsCount = 1) {
+export async function registerUser(name, email, password, residentsCount = 1, phone = "") {
   if (!isFirebaseConfigured()) {
     throw new Error("Firebase is not configured. Please update js/firebase-config.js.");
   }
@@ -60,6 +60,7 @@ export async function registerUser(name, email, password, residentsCount = 1) {
   await set(ref(db, `users/${user.uid}`), {
     name: name.trim(),
     email: email.trim(),
+    phone: phone.trim(),
     role: allowedRole,
     residents_count: residents,
     daily_limit_litres: bisLimit,
@@ -67,6 +68,23 @@ export async function registerUser(name, email, password, residentsCount = 1) {
   });
 
   return user;
+}
+
+/**
+ * Update existing user's profile details (name, phone, residents_count).
+ */
+export async function updateUserProfile(uid, { name, phone, residents_count }) {
+  if (!isFirebaseConfigured() || !db) {
+    throw new Error("Firebase is not configured.");
+  }
+  const residents = Math.max(1, Number(residents_count) || 1);
+  await set(ref(db, `users/${uid}`), {
+    name: name.trim(),
+    phone: phone.trim(),
+    role: "household",
+    residents_count: residents,
+    daily_limit_litres: residents * 135
+  });
 }
 
 /**

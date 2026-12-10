@@ -3,7 +3,7 @@
  */
 
 import { isFirebaseConfigured } from "./firebase-config.js";
-import { observeAuthState, signOutUser } from "./auth.js";
+import { observeAuthState, signOutUser, updateUserProfile } from "./auth.js";
 import {
   listenConnectionStatus,
   listenTelemetry,
@@ -210,6 +210,28 @@ function renderHistoryTable(dailyData = {}) {
     })
     .join("");
 }
+
+document.getElementById("updateDetailsBtn")?.addEventListener("click", async () => {
+  if (!currentUser) return;
+  const newName = prompt("Full Name:", currentProfile?.name || "");
+  if (newName === null) return;
+  const newPhone = prompt("WhatsApp / Phone Number (with country code, e.g. 917386538415):", currentProfile?.phone || "");
+  if (newPhone === null) return;
+  const newResidents = prompt("Number of Residents:", currentProfile?.residents_count || 1);
+  if (newResidents === null) return;
+  try {
+    await updateUserProfile(currentUser.uid, {
+      name: newName,
+      phone: newPhone,
+      residents_count: newResidents
+    });
+    currentProfile = { ...currentProfile, name: newName, phone: newPhone, residents_count: Number(newResidents) };
+    userNameDisplay.textContent = newName || currentUser.email;
+    alert("Details updated!");
+  } catch (err) {
+    alert(err.message);
+  }
+});
 
 document.getElementById("resetUsageBtn")?.addEventListener("click", async () => {
   try {
