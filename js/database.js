@@ -162,7 +162,8 @@ export async function setDemoConsumption(householdId, usedLitres, limitLitres = 
   await update(ref(db, `households/${householdId}`), {
     daily_used_litres: used,
     traffic_signal: signal,
-    pump_status: used < limit
+    pump_status: used < limit,
+    reset_requested: used === 0
   });
 }
 

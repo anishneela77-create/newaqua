@@ -121,7 +121,23 @@ void syncWithFirebase() {
   }
   http.end();
 
-  // 3. Fetch pump command from /device/control/pumpCommand.json
+  // 3. Check if website requested a usage reset
+  String resetUrl = String(FIREBASE_DB_URL) + "/households/AG001/reset_requested.json";
+  http.begin(client, resetUrl);
+  if (http.GET() == 200) {
+    String req = http.getString();
+    req.trim();
+    if (req == "true") {
+      currentConsumptionLitres = 0.0;
+      http.end();
+      http.begin(client, String(FIREBASE_DB_URL) + "/households/AG001.json");
+      http.addHeader("Content-Type", "application/json");
+      http.PATCH("{\"reset_requested\":false,\"daily_used_litres\":0}");
+    }
+  }
+  http.end();
+
+  // 4. Fetch pump command from /device/control/pumpCommand.json
   String cmdUrl = String(FIREBASE_DB_URL) + "/device/control/pumpCommand.json";
   http.begin(client, cmdUrl);
   if (http.GET() == 200) {
