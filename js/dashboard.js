@@ -131,9 +131,9 @@ function updateUsageCalculations() {
   const signal = pct >= 100 ? "RED" : pct >= 50 ? "YELLOW" : "GREEN";
   if (signal !== lastAlertState) {
     if (signal === "YELLOW") {
-      sendWhatsAppAlert(`⚠️ Aqua Guard Alert (AG001): 50% of your ${currentLimit.toFixed(1)} L water limit has been used (${currentConsumption.toFixed(1)} L).`);
+      sendWhatsAppAlert(`⚠️ Aqua Guard Alert (AG001): 50% of your ${currentLimit.toFixed(1)} L water limit has been used (${currentConsumption.toFixed(1)} L).`, currentProfile?.phone);
     } else if (signal === "RED") {
-      sendWhatsAppAlert(`🚨 Aqua Guard Alert (AG001): 100% water limit reached (${currentLimit.toFixed(1)} L). Pump has been stopped.`);
+      sendWhatsAppAlert(`🚨 Aqua Guard Alert (AG001): 100% water limit reached (${currentLimit.toFixed(1)} L). Pump has been stopped.`, currentProfile?.phone);
     }
     lastAlertState = signal;
   }
@@ -248,7 +248,7 @@ document.getElementById("resetUsageBtn")?.addEventListener("click", async () => 
   try {
     await setDemoConsumption("AG001", 0, currentLimit || 2);
     lastAlertState = "GREEN";
-    await sendWhatsAppAlert(`🔄 Aqua Guard (AG001): Water usage has been reset to 0 L. Pump is ready.`);
+    await sendWhatsAppAlert(`🔄 Aqua Guard (AG001): Water usage has been reset to 0 L. Pump is ready.`, currentProfile?.phone);
   } catch (err) {
     alert(err.message);
   }
