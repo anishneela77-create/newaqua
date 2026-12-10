@@ -3,7 +3,7 @@
    ========================================================================== */
 
 body.dashboard-body {
-  background-color: #04101d;
+  background: radial-gradient(circle at 18% 0%, #09223d 0%, #04101d 55%, #020810 100%);
   color: #e2e8f0;
   min-height: 100vh;
   display: flex;
@@ -12,14 +12,15 @@ body.dashboard-body {
 
 /* Topbar */
 .dash-topbar {
-  background-color: #071626;
+  background-color: rgba(7, 22, 38, 0.85);
+  backdrop-filter: blur(12px);
   color: var(--white);
   padding: 0.85rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -125,27 +126,34 @@ body.dashboard-body {
 }
 
 .kpi-card {
-  background-color: #081a2d;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: linear-gradient(180deg, rgba(12, 34, 58, 0.92) 0%, rgba(8, 26, 45, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
   border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  padding: 1.35rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.48);
 }
 
 .kpi-label {
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   color: #7dd3fc;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   margin-bottom: 0.45rem;
 }
 
 .kpi-value {
-  font-size: 1.85rem;
+  font-size: 1.9rem;
   font-weight: 800;
   color: #ffffff;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .kpi-sub {
@@ -156,11 +164,11 @@ body.dashboard-body {
 
 /* Progress Card */
 .panel {
-  background-color: #081a2d;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: linear-gradient(180deg, rgba(10, 29, 50, 0.92) 0%, rgba(8, 26, 45, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
   border-radius: var(--radius-lg);
-  padding: 1.4rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  padding: 1.45rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   margin-bottom: 1.5rem;
 }
 

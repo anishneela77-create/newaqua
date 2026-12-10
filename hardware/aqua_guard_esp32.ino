@@ -31,9 +31,9 @@ const char* FIREBASE_AUTH_SECRET = ""; // Optional: Database secret or ID token
 #define LED_GREEN       14
 #define LED_YELLOW      25
 
-// Relay logic (Active-LOW relay module)
-#define PUMP_ON_STATE   LOW
-#define PUMP_OFF_STATE  HIGH
+// Relay logic (Active-HIGH relay module)
+#define PUMP_ON_STATE   HIGH
+#define PUMP_OFF_STATE  LOW
 
 // ---------------- State Variables ----------------
 volatile unsigned long flowPulseCount = 0;
@@ -156,6 +156,19 @@ void setup() {
   if (WiFi.status() == WL_CONNECTED) {
     Serial.print("Wi-Fi Connected! IP: ");
     Serial.println(WiFi.localIP());
+
+    // Resume saved daily_used_litres from Firebase so reboots/uploads don't reset it to 0
+    WiFiClientSecure client;
+    client.setInsecure();
+    HTTPClient http;
+    http.begin(client, String(FIREBASE_DB_URL) + "/households/AG001/daily_used_litres.json");
+    if (http.GET() == 200) {
+      float savedUsed = http.getString().toFloat();
+      if (savedUsed > 0) {
+        currentConsumptionLitres = savedUsed;
+      }
+    }
+    http.end();
   } else {
     Serial.println("Wi-Fi Failed! Check 2.4GHz SSID/password.");
   }
