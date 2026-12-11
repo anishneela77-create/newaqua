@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" hre f="css/variables.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
@@ -17,12 +18,14 @@
       display: flex;
       flex-direction: column;
     }
+
     .auth-wrapper {
       flex: 1;
       display: grid;
       place-items: center;
       padding: 2rem 1rem;
     }
+
     .auth-card {
       width: 100%;
       max-width: 440px;
@@ -31,6 +34,7 @@
       padding: 2rem;
       box-shadow: var(--shadow-lg);
     }
+
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -40,6 +44,7 @@
       border-radius: var(--radius-md);
       margin-bottom: 1.5rem;
     }
+
     .auth-tab {
       border: none;
       background: transparent;
@@ -50,14 +55,17 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
     }
+
     .auth-tab.active {
       background-color: var(--white);
       color: var(--navy-900);
       box-shadow: var(--shadow-sm);
     }
+
     .form-group {
       margin-bottom: 1rem;
     }
+
     .form-group label {
       display: block;
       font-size: 0.85rem;
@@ -65,6 +73,7 @@
       color: var(--slate-700);
       margin-bottom: 0.35rem;
     }
+
     .form-group input,
     .form-group select {
       width: 100%;
@@ -74,12 +83,14 @@
       font-size: 0.95rem;
       font-family: inherit;
     }
+
     .form-group input:focus,
     .form-group select:focus {
       outline: none;
       border-color: var(--aqua-500);
       box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
     }
+
     .alert {
       padding: 0.75rem 1rem;
       border-radius: var(--radius-md);
@@ -87,28 +98,36 @@
       margin-bottom: 1rem;
       display: none;
     }
-    .alert.show { display: block; }
+
+    .alert.show {
+      display: block;
+    }
+
     .alert-error {
       background-color: var(--danger-bg);
       color: var(--danger-text);
       border: 1px solid var(--danger-border);
     }
+
     .alert-success {
       background-color: var(--success-bg);
       color: var(--success-text);
       border: 1px solid var(--success-border);
     }
+
     .alert-warning {
       background-color: var(--warning-bg);
       color: var(--warning-text);
       border: 1px solid var(--warning-border);
     }
+
     .auth-footer-link {
       text-align: center;
       margin-top: 1rem;
       font-size: 0.85rem;
       color: var(--slate-500);
     }
+
     .auth-footer-link button {
       background: none;
       border: none;
@@ -116,6 +135,7 @@
       font-weight: 600;
       cursor: pointer;
     }
+
     .otp-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -126,9 +146,11 @@
       padding: 1rem;
       z-index: 200;
     }
+
     .otp-modal-backdrop.open {
       display: grid;
     }
+
     .otp-modal {
       width: 100%;
       max-width: 420px;
@@ -139,29 +161,35 @@
       padding: 1.75rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
+
     .otp-modal h3 {
       margin-bottom: 0.35rem;
       font-size: 1.2rem;
     }
+
     .otp-modal p {
       font-size: 0.88rem;
       color: #94a3b8;
       margin-bottom: 1.15rem;
     }
+
     .otp-modal label {
       color: #cbd5e1 !important;
     }
+
     .otp-modal input {
       background: #04101d;
       color: #f8fafc;
       border: 1px solid rgba(56, 189, 248, 0.35) !important;
     }
+
     .otp-code-input {
       text-align: center;
       letter-spacing: 0.45em;
       font-size: 1.35rem !important;
       font-weight: 700;
     }
+
     .otp-meta {
       display: flex;
       justify-content: space-between;
@@ -170,6 +198,7 @@
       color: #7dd3fc;
       margin: 0.6rem 0 1rem;
     }
+
     .otp-meta button {
       background: none;
       border: none;
@@ -177,18 +206,21 @@
       font-weight: 600;
       cursor: pointer;
     }
+
     .otp-meta button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
   </style>
 </head>
+
 <body>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
           </svg>
         </span>
@@ -227,7 +259,8 @@
           <label for="loginPassword">Password</label>
           <div style="position: relative; display: flex; align-items: center;">
             <input type="password" id="loginPassword" required placeholder="••••••••" style="padding-right: 4.2rem;" />
-            <button type="button" class="toggle-pw" data-target="loginPassword" style="position: absolute; right: 0.65rem; background: none; border: none; color: var(--aqua-600); font-size: 0.8rem; font-weight: 600; cursor: pointer;">Show</button>
+            <button type="button" class="toggle-pw" data-target="loginPassword"
+              style="position: absolute; right: 0.65rem; background: none; border: none; color: var(--aqua-600); font-size: 0.8rem; font-weight: 600; cursor: pointer;">Show</button>
           </div>
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
@@ -235,7 +268,8 @@
           <button type="button" id="forgotPasswordBtn">Forgot password?</button>
         </div>
         <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--slate-200);">
-          <button type="button" id="adminPortalBtn" class="btn btn-secondary" style="width: 100%;">Admin Portal &rarr;</button>
+          <button type="button" id="adminPortalBtn" class="btn btn-secondary" style="width: 100%;">Admin Portal
+            &rarr;</button>
         </div>
       </form>
 
@@ -252,8 +286,10 @@
         <div class="form-group">
           <label for="regPassword">Password (min 6 characters)</label>
           <div style="position: relative; display: flex; align-items: center;">
-            <input type="password" id="regPassword" minlength="6" required placeholder="••••••••" style="padding-right: 4.2rem;" />
-            <button type="button" class="toggle-pw" data-target="regPassword" style="position: absolute; right: 0.65rem; background: none; border: none; color: var(--aqua-600); font-size: 0.8rem; font-weight: 600; cursor: pointer;">Show</button>
+            <input type="password" id="regPassword" minlength="6" required placeholder="••••••••"
+              style="padding-right: 4.2rem;" />
+            <button type="button" class="toggle-pw" data-target="regPassword"
+              style="position: absolute; right: 0.65rem; background: none; border: none; color: var(--aqua-600); font-size: 0.8rem; font-weight: 600; cursor: pointer;">Show</button>
           </div>
         </div>
         <div class="form-group">
@@ -274,7 +310,8 @@
     <div class="otp-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
         <h3>Reset Password via Email OTP</h3>
-        <button type="button" id="closeOtpModal" style="background:none;border:none;color:#94a3b8;font-size:1.35rem;cursor:pointer;">&times;</button>
+        <button type="button" id="closeOtpModal"
+          style="background:none;border:none;color:#94a3b8;font-size:1.35rem;cursor:pointer;">&times;</button>
       </div>
       <p id="otpSubtitle">Enter your registered email to receive a 6-digit verification code.</p>
 
@@ -287,14 +324,16 @@
           <input type="email" id="otpEmailInput" required placeholder="you@example.com" />
         </div>
         <button type="submit" id="sendOtpBtn" class="btn btn-primary" style="width:100%;">Send 6-Digit OTP</button>
-        <button type="button" id="fallbackResetBtn" class="btn btn-outline-light" style="width:100%;margin-top:0.6rem;">Send Firebase Reset Link Directly</button>
+        <button type="button" id="fallbackResetBtn" class="btn btn-outline-light"
+          style="width:100%;margin-top:0.6rem;">Send Firebase Reset Link Directly</button>
       </form>
 
       <!-- Step 2: Verify OTP -->
       <form id="otpStep2Form" style="display:none;">
         <div class="form-group">
           <label for="otpCodeInput">Enter 6-Digit OTP</label>
-          <input type="text" id="otpCodeInput" class="otp-code-input" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="••••••" />
+          <input type="text" id="otpCodeInput" class="otp-code-input" maxlength="6" inputmode="numeric" pattern="\d{6}"
+            required placeholder="••••••" />
         </div>
         <div class="otp-meta">
           <span id="otpTimerText">Expires in 05:00</span>
@@ -545,4 +584,5 @@
     });
   </script>
 </body>
+
 </html>
