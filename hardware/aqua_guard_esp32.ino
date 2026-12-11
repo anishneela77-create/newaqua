@@ -18,9 +18,9 @@
 #include <HTTPClient.h>
 
 // ---------------- Wi-Fi & Firebase Placeholders ----------------
-const char* WIFI_SSID = "DESKTOP-9CFSVRE 4739";
-const char* WIFI_PASSWORD = "Lv741&84";
-const char* FIREBASE_DB_URL = "https://newaqua-e1498-default-rtdb.asia-southeast1.firebasedatabase.app";
+const char* WIFI_SSID = "YOUR_WIFI_SSID";
+const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+const char* FIREBASE_DB_URL = "YOUR_FIREBASE_DATABASE_URL";
 const char* FIREBASE_AUTH_SECRET = ""; // Optional: Database secret or ID token
 
 // ---------------- Pin Definitions ----------------
