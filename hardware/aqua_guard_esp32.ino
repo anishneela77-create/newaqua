@@ -38,7 +38,7 @@ const char* FIREBASE_AUTH_SECRET = ""; // Optional: Database secret or ID token
 // ---------------- State Variables ----------------
 volatile unsigned long flowPulseCount = 0;
 float currentConsumptionLitres = 0.0;
-float localLimitLitres = 25.0; // 25L demo tank limit
+float localLimitLitres = 1350.0; // 1350L demo limit
 float flowRateLpm = 0.0;
 float tdsPpm = 0.0;
 bool pumpIsOn = false;
@@ -49,8 +49,14 @@ unsigned long lastSyncMs = 0;
 unsigned long lastDailyResetMs = 0;
 const unsigned long TWENTY_FOUR_HOURS_MS = 86400000UL;
 
+volatile unsigned long lastPulseMicros = 0;
+
 void IRAM_ATTR flowPulseISR() {
-  flowPulseCount++;
+  unsigned long nowMicros = micros();
+  if (nowMicros - lastPulseMicros >= 2000) { // Ignore <2ms EMI noise spikes
+    flowPulseCount++;
+    lastPulseMicros = nowMicros;
+  }
 }
 
 void setPumpRelay(bool turnOn) {
