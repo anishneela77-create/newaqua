@@ -158,10 +158,10 @@ function renderRequestsTable(requests) {
   const visibleRequests = isOwner
     ? requests
     : requests.filter(
-        (r) =>
-          (currentUser && r.userId === currentUser.uid) ||
-          (currentProfile?.householdId && r.userName === currentProfile.householdId)
-      );
+      (r) =>
+        (currentUser && r.userId === currentUser.uid) ||
+        (currentProfile?.householdId && r.userName === currentProfile.householdId)
+    );
 
   if (!visibleRequests.length) {
     requestsTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);">No water increase requests yet.</td></tr>`;
@@ -174,8 +174,8 @@ function renderRequestsTable(requests) {
         req.status === "approved"
           ? "badge-approved"
           : req.status === "rejected"
-          ? "badge-rejected"
-          : "badge-pending";
+            ? "badge-rejected"
+            : "badge-pending";
 
       return `
         <tr>
@@ -246,7 +246,7 @@ updateDetailsForm?.addEventListener("submit", async (e) => {
 
 document.getElementById("resetUsageBtn")?.addEventListener("click", async () => {
   try {
-    await setDemoConsumption("AG001", 0, currentLimit || 10);
+    await setDemoConsumption("AG001", 0, currentLimit || 25);
     lastAlertState = "GREEN";
     await sendWhatsAppAlert(`🔄 Aqua Guard (AG001): Water usage has been reset to 0 L. Pump is ready.`, currentProfile?.phone);
   } catch (err) {
