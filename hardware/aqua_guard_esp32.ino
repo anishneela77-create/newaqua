@@ -38,7 +38,7 @@ const char* FIREBASE_AUTH_SECRET = ""; // Optional: Database secret or ID token
 // ---------------- State Variables ----------------
 volatile unsigned long flowPulseCount = 0;
 float currentConsumptionLitres = 0.0;
-float localLimitLitres = 1350.0; // 1350L demo limit
+float localLimitLitres = 135.0; // BIS benchmark (135 L/person/day)
 float flowRateLpm = 0.0;
 float tdsPpm = 0.0;
 bool pumpIsOn = false;

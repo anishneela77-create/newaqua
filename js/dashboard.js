@@ -246,7 +246,7 @@ updateDetailsForm?.addEventListener("submit", async (e) => {
 
 document.getElementById("resetUsageBtn")?.addEventListener("click", async () => {
   try {
-    await setDemoConsumption("AG001", 0, currentLimit || 1350);
+    await setDemoConsumption("AG001", 0, currentLimit || 135);
     lastAlertState = "GREEN";
     await sendWhatsAppAlert(`🔄 Aqua Guard (AG001): Water usage has been reset to 0 L. Pump is ready.`, currentProfile?.phone);
   } catch (err) {
