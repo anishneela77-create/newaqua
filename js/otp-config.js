@@ -8,9 +8,9 @@
  */
 
 export const emailJsConfig = {
-  publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
-  serviceId: "YOUR_EMAILJS_SERVICE_ID",
-  templateId: "YOUR_EMAILJS_TEMPLATE_ID"
+  publicKey: "oBo0j_ixK-nEmf05t",
+  serviceId: "service_2mzyc35",
+  templateId: "template_dhk6g6b"
 };
 
 export function isEmailJsConfigured() {

@@ -442,10 +442,14 @@
         throw new Error("EmailJS library failed to load.");
       }
       const otp = generateSixDigitOtp();
+      const expiryTime = new Date(Date.now() + 5 * 60 * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       emailjs.init({ publicKey: emailJsConfig.publicKey });
       await emailjs.send(emailJsConfig.serviceId, emailJsConfig.templateId, {
+        email: email,
         to_email: email,
+        passcode: otp,
         otp_code: otp,
+        time: expiryTime,
         app_name: "Aqua Guard"
       });
       activeOtp = otp;
