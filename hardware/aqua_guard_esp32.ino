@@ -38,7 +38,7 @@ const char* FIREBASE_AUTH_SECRET = ""; // Optional: Database secret or ID token
 // ---------------- State Variables ----------------
 volatile unsigned long flowPulseCount = 0;
 float currentConsumptionLitres = 0.0;
-float localLimitLitres = 2.0; // 2L demo tank limit
+float localLimitLitres = 10.0; // 10L demo tank limit
 float flowRateLpm = 0.0;
 float tdsPpm = 0.0;
 bool pumpIsOn = false;

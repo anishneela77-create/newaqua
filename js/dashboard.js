@@ -134,9 +134,6 @@ function updateUsageCalculations() {
       sendWhatsAppAlert(`⚠️ Aqua Guard Alert (AG001): 50% of your ${currentLimit.toFixed(1)} L water limit has been used (${currentConsumption.toFixed(1)} L).`, currentProfile?.phone);
     } else if (signal === "RED") {
       sendWhatsAppAlert(`🚨 Aqua Guard Alert (AG001): 100% water limit reached (${currentLimit.toFixed(1)} L). Pump has been stopped.`, currentProfile?.phone);
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance("Alert! Daily water limit reached. Borewell pump stopped."));
-      }
     }
     lastAlertState = signal;
   }
@@ -249,7 +246,7 @@ updateDetailsForm?.addEventListener("submit", async (e) => {
 
 document.getElementById("resetUsageBtn")?.addEventListener("click", async () => {
   try {
-    await setDemoConsumption("AG001", 0, currentLimit || 2);
+    await setDemoConsumption("AG001", 0, currentLimit || 10);
     lastAlertState = "GREEN";
     await sendWhatsAppAlert(`🔄 Aqua Guard (AG001): Water usage has been reset to 0 L. Pump is ready.`, currentProfile?.phone);
   } catch (err) {
@@ -395,9 +392,7 @@ if (!isFirebaseConfigured()) {
       }
       kpiConsumption.textContent = `${currentConsumption.toFixed(1)} L`;
       kpiFlowRate.textContent = `${Number(telemetry.flowRateLpm || 0).toFixed(2)} L/min`;
-      const tdsVal = Number(telemetry.tdsPpm || 0);
-      const tdsQuality = tdsVal <= 300 ? "Safe" : tdsVal <= 500 ? "Moderate" : "Unsafe";
-      kpiTds.textContent = `${tdsVal.toFixed(0)} ppm (${tdsQuality})`;
+      kpiTds.textContent = `${Number(telemetry.tdsPpm || 0).toFixed(0)} ppm`;
 
       const isOn = String(telemetry.pumpStatus).toUpperCase() === "ON";
       const signal = String(telemetry.trafficSignal || "GREEN").toUpperCase();
